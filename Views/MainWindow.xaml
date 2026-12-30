@@ -6,7 +6,24 @@
         WindowStyle="None"
         AllowsTransparency="True"
         Background="Transparent"
-        Topmost="True" Icon="/Assets/SpotifyOverlay.ico" ResizeMode="NoResize" Title="SpotifyOverlay" RenderTransformOrigin="0,0">
+        Topmost="True" Icon="/Assets/SpotifyOverlay.ico" ResizeMode="NoResize" Title="SpotifyOverlay" RenderTransformOrigin="0,0"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
 
     <Border Background="#DD121212"
             CornerRadius="20"
@@ -17,7 +34,7 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="90"/>
                 <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="30"/>
+                <ColumnDefinition Width="70"/>
             </Grid.ColumnDefinitions>
 
             <!-- Album Art -->
@@ -89,7 +106,29 @@
                     </Button>
 
                 </StackPanel>
+
+                <TextBlock x:Name="LyricsText"
+                           Text="Lyrics will appear here"
+                           Foreground="#D0D0D0"
+                           FontSize="15"
+                           Margin="0,12,0,0"
+                           TextWrapping="Wrap"
+                           TextTrimming="CharacterEllipsis"
+                           MaxHeight="85"
+                           Visibility="Collapsed"/>
             </StackPanel>
+
+            <Button Content="Lyrics ▼"
+                    Grid.Column="2"
+                    Width="68"
+                    Height="24"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,0,20"
+                    Click="LyricsToggle_Click"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Foreground="#B3B3B3"/>
 
             <!-- Close Button -->
             <Button Grid.Column="2"

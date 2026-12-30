@@ -1,4 +1,5 @@
-﻿using SpotifyOverlay.Models;
+﻿using System;
+using SpotifyOverlay.Models;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
@@ -25,7 +26,7 @@ namespace SpotifyOverlay.Services
             return _manager
                 .GetSessions()
                 .FirstOrDefault(s =>
-                    s.SourceAppUserModelId.Contains("Spotify"));
+                    s.SourceAppUserModelId.Contains("Spotify", StringComparison.OrdinalIgnoreCase));
         }
 
         public async Task<SongInfo?> GetCurrentSongAsync()
