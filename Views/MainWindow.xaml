@@ -6,7 +6,7 @@
         WindowStyle="None"
         AllowsTransparency="True"
         Background="Transparent"
-        Topmost="True" Icon="/SpotifyOverlay.jpg" ResizeMode="NoResize" Title="SpotifyOverlay" RenderTransformOrigin="0,0">
+        Topmost="True" Icon="/Assets/SpotifyOverlay.ico" ResizeMode="NoResize" Title="SpotifyOverlay" RenderTransformOrigin="0,0">
 
     <Border Background="#DD121212"
             CornerRadius="20"
@@ -65,7 +65,7 @@
                             Background="Transparent"
                             BorderThickness="0">
 
-                        <Image Source="Assets/Previous.png"/>
+                        <Image Source="/Assets/Previous.png"/>
                     </Button>
 
                     <Button Width="40"
@@ -76,7 +76,7 @@
                             BorderThickness="0">
 
                         <Image x:Name="PlayPauseImage"
-                           Source="Assets/Play.png"/>
+                           Source="/Assets/Play.png"/>
                     </Button>
 
                     <Button Width="40"
@@ -85,7 +85,7 @@
                             Background="Transparent"
                             BorderThickness="0">
 
-                        <Image Source="Assets/Next.png"/>
+                        <Image Source="/Assets/Next.png"/>
                     </Button>
 
                 </StackPanel>
