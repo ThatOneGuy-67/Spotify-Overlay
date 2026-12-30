@@ -1,6 +1,4 @@
 ﻿using System.Windows;
-using SpotifyOverlay.Views;
-
 namespace SpotifyOverlay
 {
     public partial class App : Application
