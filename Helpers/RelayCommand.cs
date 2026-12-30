@@ -27,4 +27,5 @@ namespace SpotifyOverlay.Helpers
             remove { CommandManager.RequerySuggested -= value; }
         }
     }
+
 }
