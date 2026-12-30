@@ -149,8 +149,8 @@ namespace SpotifyOverlay
 
         private void LyricsToggle_Click(object sender, RoutedEventArgs e)
         {
-            var isCollapsed = LyricsText.Visibility == Visibility.Collapsed;
-            LyricsText.Visibility = isCollapsed ? Visibility.Visible : Visibility.Collapsed;
+            var isCollapsed = LyricsScrollViewer.Visibility == Visibility.Collapsed;
+            LyricsScrollViewer.Visibility = isCollapsed ? Visibility.Visible : Visibility.Collapsed;
             Height = isCollapsed ? 280 : 150;
 
             if (sender is Button button)
